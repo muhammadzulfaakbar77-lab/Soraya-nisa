@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Soraya Nisa — Untukmu</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap');
+
+    html,body {
+      height:100%;
+      margin:0;
+      font-family:'Poppins',sans-serif;
+      background: radial-gradient(ellipse at bottom, #071026 0%, #02030a 100%);
+      color:#fff;
+      overflow:hidden;
+    }
+
+    .wrap {
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      height:100vh;
+      text-align:center;
+      position:relative;
+      overflow:hidden;
+      padding:20px;
+    }
+
+    h1 {
+      font-size:3rem;
+      color:#ffbdf5;
+      text-shadow:0 0 15px rgba(255,180,255,0.4);
+    }
+
+    #typing {
+      margin-top:20px;
+      max-width:750px;
+      font-size:1.05rem;
+      line-height:1.8;
+      white-space:pre-wrap;
+      text-align:left;
+      color:rgba(255,255,255,0.9);
+    }
+
+    .signature {
+      margin-top:25px;
+      font-size:1rem;
+      color:#ffd3ff;
+      opacity:0;
+      transition:opacity 1s ease;
+    }
+
+    .signature.show {
+      opacity:1;
+    }
+
+    /* Background stars */
+    .stars {
+      position:absolute;
+      top:0;left:0;right:0;bottom:0;
+      background:transparent;
+      z-index:0;
+      overflow:hidden;
+    }
+
+    .star {
+      position:absolute;
+      width:2px;
+      height:2px;
+      background:white;
+      border-radius:50%;
+      animation:twinkle 2s infinite ease-in-out alternate;
+    }
+
+    @keyframes twinkle {
+      from {opacity:0.2;}
+      to {opacity:1;}
+    }
+
+    /* shooting star */
+    .shooting-star {
+      position:absolute;
+      width:2px;
+      height:100px;
+      background:linear-gradient(45deg,white,transparent);
+      opacity:0;
+      transform:rotate(45deg);
+      animation:shoot 5s linear infinite;
+    }
+
+    @keyframes shoot {
+      0% {transform:translate(0,0) rotate(45deg); opacity:0;}
+      10% {opacity:1;}
+      100% {transform:translate(600px,400px) rotate(45deg); opacity:0;}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="stars" id="stars"></div>
+    <div class="shooting-star" style="top:20%;left:10%;animation-delay:2s;"></div>
+    <div class="shooting-star" style="top:50%;left:60%;animation-delay:4s;"></div>
+    <div class="shooting-star" style="top:70%;left:30%;animation-delay:6s;"></div>
+
+    <h1>Soraya Nisa</h1>
+    <div id="typing"></div>
+    <div class="signature" id="signature">✨ Pesan ini dari Zulfa ✨</div>
+  </div>
+
+  <!-- Musik piano bebas hak cipta -->
+  <audio id="bgm" autoplay loop>
+    <source src="https://cdn.pixabay.com/download/audio/2023/05/30/audio_5a6f93b728.mp3?filename=piano-inspiration-14691.mp3" type="audio/mpeg">
+    Browser kamu tidak mendukung elemen audio.
+  </audio>
+
+  <script>
+    const text = `Soraya Nisa itu cantik seperti sinar matahari dan lembut seperti cahaya bulan.
+Nama Soraya berasal dari bahasa Persia dan Arab, yang berarti "bintang" atau "gugusan bintang Pleiades".
+Nama Nisa berasal dari bahasa Arab yang berarti "wanita" atau "perempuan".
+Jika digabungkan, Soraya Nisa dapat diartikan sebagai:
+"Wanita yang bercahaya seperti kumpulan bintang, menerangi sekitarnya dengan keanggunan dan ketulusan."
+
+Dan seperti matahari yang memancarkan kehangatan dan keindahan di setiap pagi,
+🌞 Matahari itu indah, seperti Soraya Nisa.`;
+
+    const typingEl = document.getElementById('typing');
+    const signature = document.getElementById('signature');
+
+    let i = 0;
+    const speed = 30;
+
+    function typeWriter() {
+      if (i < text.length) {
+        typingEl.innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeWriter, speed);
+      } else {
+        signature.classList.add('show');
+      }
+    }
+
+    window.onload = function() {
+      typeWriter();
+      createStars();
+      const bgm = document.getElementById('bgm');
+      bgm.volume = 0.3;
+    }
+
+    // Buat bintang acak
+    function createStars() {
+      const starsContainer = document.getElementById('stars');
+      for (let i = 0; i < 120; i++) {
+        const star = document.createElement('div');
+        star.className = 'star';
+        star.style.top = Math.random() * 100 + '%';
+        star.style.left = Math.random() * 100 + '%';
+        star.style.animationDuration = (1 + Math.random() * 3) + 's';
+        starsContainer.appendChild(star);
+      }
+    }
+  </script>
+</body>
+  </html>
